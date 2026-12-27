@@ -213,33 +213,46 @@ class MultiDropView(ctk.CTkFrame):
             )
             item.pack(fill="x", pady=4, padx=2)
 
-            ctk.CTkLabel(
+            lbl_head = ctk.CTkLabel(
                 item,
                 text=f"Stop #{idx}: {seg['dari']} -> {gedung}",
                 font=theme.ui_font(11, "bold"),
                 text_color=theme.ORANGE_SOFT,
                 anchor="w",
-            ).pack(fill="x", padx=10, pady=(6, 1))
+                wraplength=240,
+                justify="left",
+            )
+            lbl_head.pack(fill="x", padx=10, pady=(6, 1))
 
-            ctk.CTkLabel(
+            lbl_jalur = ctk.CTkLabel(
                 item,
                 text=f"Jalur: {' -> '.join(seg['jalur'])} ({seg['jarak']} m)",
                 font=theme.ui_font(10, "normal"),
                 text_color=theme.TEXT_SECONDARY,
                 anchor="w",
-                wraplength=310,
+                wraplength=240,
                 justify="left",
-            ).pack(fill="x", padx=10, pady=1)
+            )
+            lbl_jalur.pack(fill="x", padx=10, pady=1)
 
-            ctk.CTkLabel(
+            lbl_paket = ctk.CTkLabel(
                 item,
                 text=f"Paket ({len(daftar_pkt)}): {resi_str}",
                 font=theme.mono_font(10, "bold"),
                 text_color=theme.SUCCESS,
                 anchor="w",
-                wraplength=310,
+                wraplength=240,
                 justify="left",
-            ).pack(fill="x", padx=10, pady=(1, 6))
+            )
+            lbl_paket.pack(fill="x", padx=10, pady=(1, 6))
+
+            def _sync_wrap(event, frame=item, labels=(lbl_head, lbl_jalur, lbl_paket)):
+                scaling = frame._get_widget_scaling() if hasattr(frame, "_get_widget_scaling") else 1.0
+                lebar_aman = max(180, int((event.width - 28) / max(0.5, scaling)))
+                for lbl in labels:
+                    lbl.configure(wraplength=lebar_aman)
+
+            item.bind("<Configure>", _sync_wrap)
 
         self.graph_canvas.animate_multi_drop(hasil, paket_per_gedung)
 
