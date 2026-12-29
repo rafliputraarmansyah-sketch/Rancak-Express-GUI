@@ -12,7 +12,7 @@ from algoritma.bfs import BFSTraversal
 from algoritma.dfs import DFSTraversal
 from core.campus_graph import CampusGraph
 from core.hash_table import HashTable, Paket
-from core.log_history import DeliveryLog, LogNode
+from core.log_history import DeliveryLog
 from utils.generate_csv import DatasetGenerator
 
 
@@ -44,7 +44,19 @@ class RancakExpressService:
 
         t0 = time.perf_counter()
         self.hash_table.muat_dari_csv(self.csv_paket_path)
-        self._muat_log_dari_csv()
+        self.delivery_log.muat_dari_csv(self.csv_log_path)
+
+        # Pengaman arsip lama: pastikan resi Selesai/Dibatalkan tidak tersisa di inventaris aktif
+        ada_disinkronkan = False
+        curr_log = self.delivery_log.head
+        while curr_log is not None:
+            if curr_log.paket.status in ("Selesai", "Dibatalkan"):
+                if self.hash_table.delete(curr_log.paket.resi) is not None:
+                    ada_disinkronkan = True
+            curr_log = curr_log.next
+        if ada_disinkronkan:
+            self.hash_table.simpan_ke_csv(self.csv_paket_path)
+
         jumlah = self.hash_table.size
         durasi_ms = (time.perf_counter() - t0) * 1000.0
         self.is_initialized = True
@@ -57,42 +69,6 @@ class RancakExpressService:
             "resize_history": list(self.hash_table.resize_history),
             "load_factor": self.hash_table.get_load_factor(),
         }
-
-    def _muat_log_dari_csv(self):
-        # Muat riwayat dari data/log_selesai.csv ke Linked List DeliveryLog tanpa menulis ulang CSV.
-        if not os.path.exists(self.csv_log_path) or os.path.getsize(self.csv_log_path) == 0:
-            return
-
-        with open(self.csv_log_path, mode="r", newline="", encoding="utf-8") as csv_file:
-            reader = csv.DictReader(csv_file)
-            for row in reader:
-                resi = (row.get("resi") or "").strip()
-                if not resi:
-                    continue
-                status_akhir = (row.get("status_akhir") or "").strip()
-                paket = Paket(
-                    resi=resi,
-                    pengirim=row.get("pengirim") or "",
-                    penerima=row.get("penerima") or "",
-                    gedung_tujuan=row.get("gedung_tujuan") or "",
-                    berat=float(row.get("berat") or 0.0),
-                    status=status_akhir,
-                )
-                node_baru = LogNode(
-                    waktu=(row.get("waktu") or "").strip(),
-                    paket=paket,
-                    keterangan=(row.get("keterangan") or "-").strip(),
-                )
-                if self.delivery_log.tail is None:
-                    self.delivery_log.head = node_baru
-                    self.delivery_log.tail = node_baru
-                else:
-                    self.delivery_log.tail.next = node_baru
-                    self.delivery_log.tail = node_baru
-                self.delivery_log.size += 1
-
-                if status_akhir in ("Selesai", "Dibatalkan"):
-                    self.hash_table.delete(resi)
 
     def get_inventory_stats(self) -> dict:
         return {
@@ -237,7 +213,8 @@ class RancakExpressService:
 
         kap_awal = self.hash_table.capacity
         paket_baru = Paket(kode, pengirim, penerima, gedung_tujuan, berat, status)
-        self.hash_table.insert(paket_baru)
+        if self.hash_table.insert(paket_baru):
+            self.hash_table.simpan_ke_csv(self.csv_paket_path)
         kap_akhir = self.hash_table.capacity
 
         return {
@@ -267,7 +244,8 @@ class RancakExpressService:
         if not baru:
             return {"ok": False, "message": "Status baru tidak boleh kosong."}
 
-        self.hash_table.update_status(kode, baru)
+        if self.hash_table.update_status(kode, baru):
+            self.hash_table.simpan_ke_csv(self.csv_paket_path)
         return {
             "ok": True,
             "message": f"Status paket {paket.resi} diperbarui: '{status_lama}' -> '{paket.status}'.",
@@ -293,6 +271,7 @@ class RancakExpressService:
             else "Pengiriman dibatalkan atas permintaan pengirim"
         )
         self.delivery_log.tambah_log(paket_terhapus, ket_final)
+        self.hash_table.simpan_ke_csv(self.csv_paket_path)
 
         return {
             "ok": True,

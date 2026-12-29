@@ -33,7 +33,21 @@ class RancakExpressApp:
             generator.generate()
 
         t0 = time.perf_counter()
-        jumlah = self.hash_table.muat_dari_csv(self.csv_paket_path)
+        self.hash_table.muat_dari_csv(self.csv_paket_path)
+        self.delivery_log.muat_dari_csv(self.csv_log_path)
+
+        # Pengaman arsip lama: pastikan resi Selesai/Dibatalkan tidak tersisa di inventaris aktif
+        ada_disinkronkan = False
+        curr_log = self.delivery_log.head
+        while curr_log is not None:
+            if curr_log.paket.status in ("Selesai", "Dibatalkan"):
+                if self.hash_table.delete(curr_log.paket.resi) is not None:
+                    ada_disinkronkan = True
+            curr_log = curr_log.next
+        if ada_disinkronkan:
+            self.hash_table.simpan_ke_csv(self.csv_paket_path)
+
+        jumlah = self.hash_table.size
         durasi_ms = (time.perf_counter() - t0) * 1000.0
 
         riwayat_kapasitas = " -> ".join(str(c) for c in self.hash_table.resize_history)
@@ -271,7 +285,8 @@ class RancakExpressApp:
 
         kapasitas_awal = self.hash_table.capacity
         paket_baru = Paket(resi, pengirim, penerima, gedung_tujuan, berat, status)
-        self.hash_table.insert(paket_baru)
+        if self.hash_table.insert(paket_baru):
+            self.hash_table.simpan_ke_csv(self.csv_paket_path)
 
         print(f"[OK] Paket {paket_baru.resi} berhasil ditambahkan ke Hash Table.")
         if self.hash_table.capacity != kapasitas_awal:
@@ -310,7 +325,8 @@ class RancakExpressApp:
             return
 
         status_lama = paket.status
-        self.hash_table.update_status(resi, status_baru)
+        if self.hash_table.update_status(resi, status_baru):
+            self.hash_table.simpan_ke_csv(self.csv_paket_path)
         print(f"[OK] Status paket {paket.resi} diperbarui: '{status_lama}' -> '{paket.status}'.")
 
     def menu_5_selesaikan_atau_batalkan(self):
@@ -347,6 +363,7 @@ class RancakExpressApp:
             return
         paket_terhapus.status = status_akhir
         self.delivery_log.tambah_log(paket_terhapus, keterangan)
+        self.hash_table.simpan_ke_csv(self.csv_paket_path)
 
         print(
             f"[OK] Paket {paket_terhapus.resi} dihapus dari Hash Table ({self.hash_table.size} aktif) "

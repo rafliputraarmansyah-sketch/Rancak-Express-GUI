@@ -35,6 +35,7 @@ class HashTable:
     # dengan Polynomial Rolling Hash (p = 31) dan Dynamic Resizing.
 
     PRIME_BASE = 31
+    HEADER_CSV = ("resi", "pengirim", "penerima", "gedung_tujuan", "berat", "status")
 
     def __init__(self, capacity=1009, auto_resize=True, max_load_factor=0.80):
         self.initial_capacity = capacity
@@ -209,6 +210,44 @@ class HashTable:
                 if self.insert(paket):
                     jumlah_dimuat += 1
         return jumlah_dimuat
+
+    def simpan_ke_csv(self, csv_path) -> int:
+        # Menyimpan seluruh paket aktif pada Hash Table ke file CSV secara atomik terurut menurut resi.
+        target_path = os.path.abspath(csv_path)
+        parent_dir = os.path.dirname(target_path)
+        os.makedirs(parent_dir, exist_ok=True)
+
+        daftar_paket: list[Paket] = []
+        for head in self.buckets:
+            curr = head
+            while curr is not None:
+                daftar_paket.append(curr.paket)
+                curr = curr.next
+        daftar_paket.sort(key=lambda pkt: pkt.resi)
+
+        temp_path = f"{target_path}.tmp"
+        try:
+            with open(temp_path, mode="w", newline="", encoding="utf-8") as csv_file:
+                writer = csv.writer(csv_file)
+                writer.writerow(self.HEADER_CSV)
+                for pkt in daftar_paket:
+                    writer.writerow(
+                        [
+                            pkt.resi,
+                            pkt.pengirim,
+                            pkt.penerima,
+                            pkt.gedung_tujuan,
+                            f"{pkt.berat:.1f}",
+                            pkt.status,
+                        ]
+                    )
+            os.replace(temp_path, target_path)
+        except Exception:
+            if os.path.exists(temp_path):
+                os.remove(temp_path)
+            raise
+
+        return len(daftar_paket)
 
     def benchmark_resizing(self, csv_path):
         # Menguji 5.000 data CSV yang sama pada kondisi Sebelum Resizing (kapasitas tetap 1009)
