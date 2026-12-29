@@ -7,10 +7,8 @@ from gui.service import RancakExpressService
 
 
 class BenchmarkView(ctk.CTkFrame):
-    """
-    Halaman Menu 8: Benchmark Hash Table (5.000 Data: Sebelum vs Sesudah Dynamic Resizing)
-    dengan tabel metrik perbandingan lengkap dan grafik batang kustom.
-    """
+    # Halaman Menu 8: Benchmark Hash Table (5.000 Data: Sebelum vs Sesudah Dynamic Resizing)
+    # dengan tabel metrik perbandingan lengkap dan grafik batang kustom.
 
     def __init__(self, master, service: RancakExpressService):
         super().__init__(master, fg_color="transparent")

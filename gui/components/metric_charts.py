@@ -5,11 +5,9 @@ from gui import theme
 
 
 class BenchmarkChartCanvas(ctk.CTkFrame):
-    """
-    Komponen grafik batang (Bar Chart) ringan berbasis tk.Canvas
-    untuk memvisualisasikan hasil Benchmark Hash Table (Sebelum vs Sesudah Resizing)
-    tanpa memerlukan dependensi matplotlib.
-    """
+    # Komponen grafik batang (Bar Chart) ringan berbasis tk.Canvas
+    # untuk memvisualisasikan hasil Benchmark Hash Table (Sebelum vs Sesudah Resizing)
+    # tanpa memerlukan dependensi matplotlib.
 
     def __init__(self, master):
         super().__init__(

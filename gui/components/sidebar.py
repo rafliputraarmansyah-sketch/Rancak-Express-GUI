@@ -6,7 +6,7 @@ from gui import theme
 
 
 class Sidebar(ctk.CTkFrame):
-    """Sidebar navigasi kiri bertema Dark-Orange dengan logo resmi, tagline, dan live status."""
+    # Sidebar navigasi kiri bertema Dark-Orange dengan logo resmi, tagline, dan live status.
 
     MENU_ITEMS = (
         ("tracking", "1.  Lacak Paket & Rute BFS"),

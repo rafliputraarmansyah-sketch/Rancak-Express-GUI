@@ -6,7 +6,7 @@ from gui.service import RancakExpressService
 
 
 class MultiDropView(ctk.CTkFrame):
-    """Halaman Menu 2: Rute Multi-Paket (1 Kali Jalan / BFS Multi-Drop Berantai)."""
+    # Halaman Menu 2: Rute Multi-Paket (1 Kali Jalan / BFS Multi-Drop Berantai).
 
     def __init__(self, master, service: RancakExpressService):
         super().__init__(master, fg_color="transparent")

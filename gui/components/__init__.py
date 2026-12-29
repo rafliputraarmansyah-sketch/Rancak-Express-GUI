@@ -1,1 +1,1 @@
-"""Komponen UI modular untuk Rancak Express GUI."""
+# Komponen UI modular untuk Rancak Express GUI.

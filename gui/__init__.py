@@ -1,1 +1,1 @@
-"""Paket antarmuka grafis (GUI) terisolasi untuk Rancak Express (RAX)."""
+# Paket antarmuka grafis (GUI) terisolasi untuk Rancak Express (RAX).

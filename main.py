@@ -10,7 +10,7 @@ from utils.generate_csv import DatasetGenerator
 
 
 class RancakExpressApp:
-    """Aplikasi CLI utama sistem logistik kampus Rancak Express (RAX)."""
+    # Aplikasi CLI utama sistem logistik kampus Rancak Express (RAX).
 
     def __init__(self):
         self.base_dir = os.path.dirname(os.path.abspath(__file__))
@@ -25,7 +25,7 @@ class RancakExpressApp:
         self.delivery_log = DeliveryLog(csv_path=self.csv_log_path)
 
     def inisialisasi_sistem(self):
-        """Memastikan data/paket_rax.csv tersedia lalu memuat seluruh paket ke HashTable."""
+        # Memastikan data/paket_rax.csv tersedia lalu memuat seluruh paket ke HashTable.
         os.makedirs(self.data_dir, exist_ok=True)
         if not os.path.exists(self.csv_paket_path):
             print("[*] File data/paket_rax.csv belum ditemukan. Membuat 5.000 data simulasi...")
@@ -69,7 +69,7 @@ class RancakExpressApp:
             return self.campus_graph.nama_gedung[idx]
 
     def bandingkan_bfs_dfs(self, awal, tujuan):
-        """Menampilkan perbandingan rute, urutan kunjungan, transit, dan jarak BFS vs DFS."""
+        # Menampilkan perbandingan rute, urutan kunjungan, transit, dan jarak BFS vs DFS.
         hasil_bfs = self.bfs_traversal.bfs_rute(awal, tujuan)
         hasil_dfs = self.dfs_traversal.dfs_rute(awal, tujuan)
 

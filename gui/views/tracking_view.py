@@ -6,7 +6,7 @@ from gui.service import RancakExpressService
 
 
 class TrackingView(ctk.CTkFrame):
-    """Halaman Menu 1: Lacak Paket & Rute Pengiriman BFS dengan animasi kurir."""
+    # Halaman Menu 1: Lacak Paket & Rute Pengiriman BFS dengan animasi kurir.
 
     def __init__(self, master, service: RancakExpressService):
         super().__init__(master, fg_color="transparent")

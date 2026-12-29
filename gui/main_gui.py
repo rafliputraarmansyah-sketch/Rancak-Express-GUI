@@ -22,7 +22,7 @@ from gui.views.tracking_view import TrackingView
 
 
 class RancakExpressGUI(ctk.CTk):
-    """Jendela utama aplikasi desktop Rancak Express (RAX) bertema Dark-Orange."""
+    # Jendela utama aplikasi desktop Rancak Express (RAX) bertema Dark-Orange.
 
     PAGE_TITLES = {
         "tracking": "Menu 1 — Lacak Paket & Rute Pengiriman BFS",

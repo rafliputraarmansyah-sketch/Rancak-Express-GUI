@@ -7,13 +7,11 @@ from gui import theme
 
 
 class CampusGraphCanvas(ctk.CTkFrame):
-    """
-    Kanvas peta wilayah kampus interaktif (14 gedung, 23 jalur berbobot meter)
-    dengan mesin animasi pergerakan kurir ~60 FPS untuk:
-      - Rute BFS 1 Paket (Menu 1)
-      - Rute Multi-Paket / Multi-Drop berantai (Menu 2)
-      - Inspeksi DFS Reachability & Perbandingan Overlay BFS vs DFS (Menu 7)
-    """
+    # Kanvas peta wilayah kampus interaktif (14 gedung, 23 jalur berbobot meter)
+    # dengan mesin animasi pergerakan kurir ~60 FPS untuk:
+    #   - Rute BFS 1 Paket (Menu 1)
+    #   - Rute Multi-Paket / Multi-Drop berantai (Menu 2)
+    #   - Inspeksi DFS Reachability & Perbandingan Overlay BFS vs DFS (Menu 7)
 
     # Koordinat ternormalisasi (x, y) & posisi label (dy: negatif=atas, positif=bawah)
     NODE_LAYOUT: dict[int, tuple[float, float, int, str]] = {
@@ -354,7 +352,7 @@ class CampusGraphCanvas(ctk.CTkFrame):
     # API Publik 4 Mode Animasi
     # ------------------------------------------------------------------
     def animate_single_bfs(self, jalur_nama: list[str], total_jarak: int, resi: str = ""):
-        """Mode (a): Animasi rute BFS 1 paket dari Pos Utama ke gedung tujuan."""
+        # Mode (a): Animasi rute BFS 1 paket dari Pos Utama ke gedung tujuan.
         self.reset_graph()
         self._last_scenario = ("bfs_single", list(jalur_nama), total_jarak, resi)
         if not jalur_nama:
@@ -397,7 +395,7 @@ class CampusGraphCanvas(ctk.CTkFrame):
         self._start_steps(steps, "BFS")
 
     def animate_multi_drop(self, hasil_multi: dict, paket_per_gedung: dict):
-        """Mode (b): Animasi rute multi-paket berantai dengan pin urutan #1, #2, #3..."""
+        # Mode (b): Animasi rute multi-paket berantai dengan pin urutan #1, #2, #3...
         self.reset_graph()
         self._last_scenario = ("multi_drop", hasil_multi, paket_per_gedung)
 
@@ -474,7 +472,7 @@ class CampusGraphCanvas(ctk.CTkFrame):
         self._start_steps(steps, "MULTI-DROP")
 
     def animate_dfs_inspeksi(self, hasil_dfs: dict):
-        """Mode (c1): Animasi inspeksi DFS Reachability seluruh 14 gedung kampus."""
+        # Mode (c1): Animasi inspeksi DFS Reachability seluruh 14 gedung kampus.
         self.reset_graph()
         self._last_scenario = ("dfs_inspeksi", hasil_dfs)
 
@@ -533,7 +531,7 @@ class CampusGraphCanvas(ctk.CTkFrame):
         self._start_steps(steps, "DFS")
 
     def animate_compare_bfs_dfs(self, hasil_banding: dict):
-        """Mode (c2): Overlay perbandingan jalur BFS (Oranye) vs DFS (Biru Sian)."""
+        # Mode (c2): Overlay perbandingan jalur BFS (Oranye) vs DFS (Biru Sian).
         self.reset_graph()
         self._last_scenario = ("compare", hasil_banding)
 

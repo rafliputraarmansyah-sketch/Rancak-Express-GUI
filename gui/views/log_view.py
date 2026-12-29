@@ -7,7 +7,7 @@ from gui.service import RancakExpressService
 
 
 class LogView(ctk.CTkFrame):
-    """Halaman Menu 6: Tabel Riwayat Log Pengiriman dari Linked List DeliveryLog."""
+    # Halaman Menu 6: Tabel Riwayat Log Pengiriman dari Linked List DeliveryLog.
 
     def __init__(self, master, service: RancakExpressService):
         super().__init__(master, fg_color="transparent")

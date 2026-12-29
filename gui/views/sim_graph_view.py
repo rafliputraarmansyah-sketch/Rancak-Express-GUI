@@ -6,11 +6,9 @@ from gui.service import RancakExpressService
 
 
 class SimGraphView(ctk.CTkFrame):
-    """
-    Halaman Menu 7: Simulasi Graf Wilayah Kampus
-    - Mode 1: Inspeksi Jalur Kurir (DFS Reachability 14/14 Gedung)
-    - Mode 2: Uji Banding Rute BFS (Oranye) vs DFS (Biru Sian)
-    """
+    # Halaman Menu 7: Simulasi Graf Wilayah Kampus
+    # - Mode 1: Inspeksi Jalur Kurir (DFS Reachability 14/14 Gedung)
+    # - Mode 2: Uji Banding Rute BFS (Oranye) vs DFS (Biru Sian)
 
     def __init__(self, master, service: RancakExpressService):
         super().__init__(master, fg_color="transparent")

@@ -4,7 +4,7 @@ import random
 
 
 class DatasetGenerator:
-    """Generator dataset simulasi paket logistik kampus Rancak Express (RAX)."""
+    # Generator dataset simulasi paket logistik kampus Rancak Express (RAX).
 
     DAFTAR_GEDUNG = (
         "Pos Utama",
@@ -71,7 +71,7 @@ class DatasetGenerator:
         return self._buat_nama_acak()
 
     def generate(self):
-        """Membuat file CSV berisi data simulasi paket RAX di folder data/."""
+        # Membuat file CSV berisi data simulasi paket RAX di folder data/.
         os.makedirs(os.path.dirname(os.path.abspath(self.output_path)), exist_ok=True)
 
         with open(self.output_path, mode="w", newline="", encoding="utf-8") as csv_file:

@@ -1,8 +1,6 @@
 class CampusGraph:
-    """
-    Representasi peta wilayah kampus menggunakan Adjacency Matrix 14 x 14
-    yang menyimpan 14 gedung kampus (vertex) dan 23 jalur penghubung tak berarah (edge).
-    """
+    # Representasi peta wilayah kampus menggunakan Adjacency Matrix 14 x 14
+    # yang menyimpan 14 gedung kampus (vertex) dan 23 jalur penghubung tak berarah (edge).
 
     DAFTAR_GEDUNG = (
         "Pos Utama",
@@ -71,7 +69,7 @@ class CampusGraph:
         self.adj_matrix[v][u] = int(jarak_meter)
 
     def get_indeks(self, gedung):
-        """Mengonversi nama gedung atau nomor indeks menjadi indeks vertex (0..13)."""
+        # Mengonversi nama gedung atau nomor indeks menjadi indeks vertex (0..13).
         if isinstance(gedung, int):
             if 0 <= gedung < self.jumlah_vertex:
                 return gedung
@@ -84,7 +82,7 @@ class CampusGraph:
         return self.peta_indeks.get(teks.lower(), -1)
 
     def cek_jalur_langsung(self, awal, tujuan):
-        """Mengecek bobot jarak langsung antar dua gedung pada Adjacency Matrix O(1)."""
+        # Mengecek bobot jarak langsung antar dua gedung pada Adjacency Matrix O(1).
         u = self.get_indeks(awal)
         v = self.get_indeks(tujuan)
         if u == -1 or v == -1:
@@ -92,7 +90,7 @@ class CampusGraph:
         return self.adj_matrix[u][v]
 
     def rekonstruksi_jalur_dan_jarak(self, parent, idx_awal, idx_tujuan):
-        """Merekonstruksi daftar nama gedung beserta total jarak meter dari array parent."""
+        # Merekonstruksi daftar nama gedung beserta total jarak meter dari array parent.
         indeks_jalur = []
         curr = idx_tujuan
         while curr != -1:

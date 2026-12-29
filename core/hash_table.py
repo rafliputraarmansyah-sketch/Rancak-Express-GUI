@@ -4,7 +4,7 @@ import time
 
 
 class Paket:
-    """Representasi entitas paket pada sistem logistik Rancak Express (RAX)."""
+    # Representasi entitas paket pada sistem logistik Rancak Express (RAX).
 
     def __init__(self, resi, pengirim, penerima, gedung_tujuan, berat, status):
         self.resi = str(resi).strip()
@@ -23,7 +23,7 @@ class Paket:
 
 
 class HashNode:
-    """Node Linked List mandiri untuk mekanisme Separate Chaining pada HashTable."""
+    # Node Linked List mandiri untuk mekanisme Separate Chaining pada HashTable.
 
     def __init__(self, paket: Paket):
         self.paket: Paket = paket
@@ -31,10 +31,8 @@ class HashNode:
 
 
 class HashTable:
-    """
-    Struktur data Hash Table mandiri berbasis Separate Chaining (Linked List)
-    dengan Polynomial Rolling Hash (p = 31) dan Dynamic Resizing.
-    """
+    # Struktur data Hash Table mandiri berbasis Separate Chaining (Linked List)
+    # dengan Polynomial Rolling Hash (p = 31) dan Dynamic Resizing.
 
     PRIME_BASE = 31
 
@@ -71,7 +69,7 @@ class HashTable:
         return kandidat
 
     def _hash(self, resi, mod_capacity=None):
-        """Polynomial Rolling Hash kustom (p = 31) untuk string nomor resi."""
+        # Polynomial Rolling Hash kustom (p = 31) untuk string nomor resi.
         m = mod_capacity if mod_capacity is not None else self.capacity
         nilai_hash = 0
         pangkat_p = 1
@@ -96,7 +94,7 @@ class HashTable:
         return panjang_maks
 
     def _insert_into_buckets(self, buckets: list[HashNode | None], capacity: int, paket: Paket):
-        """Menyisipkan Paket ke array bucket target; mengembalikan (is_new, is_collision)."""
+        # Menyisipkan Paket ke array bucket target; mengembalikan (is_new, is_collision).
         indeks = self._hash(paket.resi, capacity)
         head = buckets[indeks]
 
@@ -117,7 +115,7 @@ class HashTable:
         return True, True
 
     def _rehash(self):
-        """Melakukan ekspansi kapasitas ke bilangan prima terdekat >= 2 * kapasitas."""
+        # Melakukan ekspansi kapasitas ke bilangan prima terdekat >= 2 * kapasitas.
         kapasitas_baru = self._next_prime(self.capacity * 2)
         buckets_baru: list[HashNode | None] = [None] * kapasitas_baru
         collision_baru = 0
@@ -138,7 +136,7 @@ class HashTable:
         self.resize_history.append(kapasitas_baru)
 
     def insert(self, paket):
-        """Menambahkan atau memperbarui data paket di dalam Hash Table."""
+        # Menambahkan atau memperbarui data paket di dalam Hash Table.
         data_baru, terjadi_collision = self._insert_into_buckets(
             self.buckets, self.capacity, paket
         )
@@ -151,7 +149,7 @@ class HashTable:
         return data_baru
 
     def search(self, resi):
-        """Mencari objek Paket berdasarkan nomor resi."""
+        # Mencari objek Paket berdasarkan nomor resi.
         kunci = str(resi).strip()
         indeks = self._hash(kunci)
         curr = self.buckets[indeks]
@@ -162,7 +160,7 @@ class HashTable:
         return None
 
     def update_status(self, resi, status_baru):
-        """Memperbarui status pengiriman paket aktif berdasarkan nomor resi."""
+        # Memperbarui status pengiriman paket aktif berdasarkan nomor resi.
         paket = self.search(resi)
         if paket is None:
             return False
@@ -170,7 +168,7 @@ class HashTable:
         return True
 
     def delete(self, resi):
-        """Menghapus paket dari Hash Table dan mengembalikan objek Paket yang dihapus."""
+        # Menghapus paket dari Hash Table dan mengembalikan objek Paket yang dihapus.
         kunci = str(resi).strip()
         indeks = self._hash(kunci)
         curr = self.buckets[indeks]
@@ -195,7 +193,7 @@ class HashTable:
         return None
 
     def muat_dari_csv(self, csv_path):
-        """Memuat seluruh baris paket dari file CSV ke dalam Hash Table ini."""
+        # Memuat seluruh baris paket dari file CSV ke dalam Hash Table ini.
         jumlah_dimuat = 0
         with open(csv_path, mode="r", newline="", encoding="utf-8") as csv_file:
             reader = csv.DictReader(csv_file)
@@ -213,10 +211,8 @@ class HashTable:
         return jumlah_dimuat
 
     def benchmark_resizing(self, csv_path):
-        """
-        Menguji 5.000 data CSV yang sama pada kondisi Sebelum Resizing (kapasitas tetap 1009)
-        vs Sesudah Resizing (dinamis hingga 8117), lalu menampilkan tabel perbandingan.
-        """
+        # Menguji 5.000 data CSV yang sama pada kondisi Sebelum Resizing (kapasitas tetap 1009)
+        # vs Sesudah Resizing (dinamis hingga 8117), lalu menampilkan tabel perbandingan.
         if not os.path.exists(csv_path):
             print(f"[!] File dataset tidak ditemukan: {csv_path}")
             return None

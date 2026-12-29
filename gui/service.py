@@ -17,10 +17,8 @@ from utils.generate_csv import DatasetGenerator
 
 
 class RancakExpressService:
-    """
-    Controller / Adapter penghubung lapisan GUI dengan struktur data inti
-    (core/, algoritma/, utils/, data/) tanpa mengubah logika kode CLI.
-    """
+    # Controller / Adapter penghubung lapisan GUI dengan struktur data inti
+    # (core/, algoritma/, utils/, data/) tanpa mengubah logika kode CLI.
 
     def __init__(self):
         self.project_root = PROJECT_ROOT
@@ -36,7 +34,7 @@ class RancakExpressService:
         self.is_initialized = False
 
     def inisialisasi(self) -> dict:
-        """Memastikan data/paket_rax.csv tersedia lalu memuat seluruh paket ke HashTable."""
+        # Memastikan data/paket_rax.csv tersedia lalu memuat seluruh paket ke HashTable.
         os.makedirs(self.data_dir, exist_ok=True)
         generated_new = False
         if not os.path.exists(self.csv_paket_path):
@@ -77,7 +75,7 @@ class RancakExpressService:
         return [g for g in self.campus_graph.nama_gedung if g != "Pos Utama"]
 
     def get_sample_resi(self, count: int = 1) -> list[str]:
-        """Mengambil beberapa nomor resi aktif langsung dari rantai HashTable (berbeda tujuan jika mungkin)."""
+        # Mengambil beberapa nomor resi aktif langsung dari rantai HashTable (berbeda tujuan jika mungkin).
         hasil: list[str] = []
         gedung_terpakai: set[str] = set()
         cadangan: list[str] = []

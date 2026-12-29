@@ -6,10 +6,8 @@ from gui.service import RancakExpressService
 
 
 class CrudView(ctk.CTkFrame):
-    """
-    Halaman terpadu untuk Menu 3 (Tambah Paket Baru), Menu 4 (Update Status Paket),
-    dan Menu 5 (Selesaikan / Batalkan Paket) dengan panel pemantau kesehatan HashTable.
-    """
+    # Halaman terpadu untuk Menu 3 (Tambah Paket Baru), Menu 4 (Update Status Paket),
+    # dan Menu 5 (Selesaikan / Batalkan Paket) dengan panel pemantau kesehatan HashTable.
 
     TAB_MAP = {
         "crud_add": "3. Tambah Paket",

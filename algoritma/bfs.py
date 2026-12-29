@@ -1,5 +1,5 @@
 class _QueueNode:
-    """Node Linked List mandiri untuk struktur data Queue."""
+    # Node Linked List mandiri untuk struktur data Queue.
 
     def __init__(self, data):
         self.data = data
@@ -7,7 +7,7 @@ class _QueueNode:
 
 
 class Queue:
-    """Implementasi Queue (FIFO) mandiri berbasis Singly Linked List untuk BFS."""
+    # Implementasi Queue (FIFO) mandiri berbasis Singly Linked List untuk BFS.
 
     def __init__(self):
         self.head: _QueueNode | None = None
@@ -42,19 +42,15 @@ class Queue:
 
 
 class BFSTraversal:
-    """
-    Kelas algoritma Breadth-First Search (BFS) yang beroperasi pada objek CampusGraph
-    untuk pencarian rute transit minimum tunggal maupun multi-paket (multi-drop).
-    """
+    # Kelas algoritma Breadth-First Search (BFS) yang beroperasi pada objek CampusGraph
+    # untuk pencarian rute transit minimum tunggal maupun multi-paket (multi-drop).
 
     def __init__(self, graph):
         self.graph = graph
 
     def bfs_rute(self, awal, tujuan):
-        """
-        Mencari rute pengiriman dengan jumlah transit paling sedikit dari `awal` ke `tujuan`
-        menggunakan struktur Queue mandiri.
-        """
+        # Mencari rute pengiriman dengan jumlah transit paling sedikit dari `awal` ke `tujuan`
+        # menggunakan struktur Queue mandiri.
         idx_awal = self.graph.get_indeks(awal)
         idx_tujuan = self.graph.get_indeks(tujuan)
         if idx_awal == -1 or idx_tujuan == -1:
@@ -98,11 +94,9 @@ class BFSTraversal:
         }
 
     def bfs_multi_drop(self, awal, daftar_tujuan):
-        """
-        Menghitung rute pengantaran banyak paket dalam 1 kali jalan secara berantai
-        menggunakan BFS (memilih titik pemberhentian terdekat berikutnya berdasarkan
-        jumlah transit paling sedikit dan jarak terpendek).
-        """
+        # Menghitung rute pengantaran banyak paket dalam 1 kali jalan secara berantai
+        # menggunakan BFS (memilih titik pemberhentian terdekat berikutnya berdasarkan
+        # jumlah transit paling sedikit dan jarak terpendek).
         idx_awal = self.graph.get_indeks(awal)
         if idx_awal == -1:
             raise ValueError("Nama atau indeks gedung awal tidak valid.")

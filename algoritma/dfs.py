@@ -1,5 +1,5 @@
 class _StackNode:
-    """Node Linked List mandiri untuk struktur data Stack."""
+    # Node Linked List mandiri untuk struktur data Stack.
 
     def __init__(self, data):
         self.data = data
@@ -7,7 +7,7 @@ class _StackNode:
 
 
 class Stack:
-    """Implementasi Stack (LIFO) mandiri berbasis Singly Linked List untuk DFS."""
+    # Implementasi Stack (LIFO) mandiri berbasis Singly Linked List untuk DFS.
 
     def __init__(self):
         self.top: _StackNode | None = None
@@ -40,19 +40,15 @@ class Stack:
 
 
 class DFSTraversal:
-    """
-    Kelas algoritma Depth-First Search (DFS) yang beroperasi pada objek CampusGraph
-    untuk inspeksi keterjangkauan wilayah (reachability) dan penelusuran rute.
-    """
+    # Kelas algoritma Depth-First Search (DFS) yang beroperasi pada objek CampusGraph
+    # untuk inspeksi keterjangkauan wilayah (reachability) dan penelusuran rute.
 
     def __init__(self, graph):
         self.graph = graph
 
     def dfs_inspeksi(self, awal="Pos Utama"):
-        """
-        Menelusuri seluruh gedung kampus yang dapat dijangkau dari titik `awal`
-        (reachability / simulasi inspeksi jalur kurir) menggunakan Stack mandiri.
-        """
+        # Menelusuri seluruh gedung kampus yang dapat dijangkau dari titik `awal`
+        # (reachability / simulasi inspeksi jalur kurir) menggunakan Stack mandiri.
         idx_awal = self.graph.get_indeks(awal)
         if idx_awal == -1:
             raise ValueError("Nama atau indeks gedung awal tidak valid.")
@@ -91,7 +87,7 @@ class DFSTraversal:
         }
 
     def dfs_rute(self, awal, tujuan):
-        """Mencari rute dari `awal` ke `tujuan` menggunakan Stack mandiri (DFS)."""
+        # Mencari rute dari `awal` ke `tujuan` menggunakan Stack mandiri (DFS).
         idx_awal = self.graph.get_indeks(awal)
         idx_tujuan = self.graph.get_indeks(tujuan)
         if idx_awal == -1 or idx_tujuan == -1:

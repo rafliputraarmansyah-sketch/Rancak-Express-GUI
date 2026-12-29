@@ -4,7 +4,7 @@ import time
 
 
 class LogNode:
-    """Node Linked List mandiri untuk menyimpan satu entri riwayat pengiriman."""
+    # Node Linked List mandiri untuk menyimpan satu entri riwayat pengiriman.
 
     def __init__(self, waktu, paket, keterangan):
         self.waktu = waktu
@@ -14,10 +14,8 @@ class LogNode:
 
 
 class DeliveryLog:
-    """
-    Linked List mandiri untuk menyimpan riwayat paket yang selesai diantar
-    atau dibatalkan, sekaligus mencatatnya secara persisten ke data/log_selesai.csv.
-    """
+    # Linked List mandiri untuk menyimpan riwayat paket yang selesai diantar
+    # atau dibatalkan, sekaligus mencatatnya secara persisten ke data/log_selesai.csv.
 
     HEADER_CSV = (
         "waktu",
@@ -40,10 +38,8 @@ class DeliveryLog:
         self.size = 0
 
     def tambah_log(self, paket, keterangan):
-        """
-        Menambahkan node riwayat ke Linked List dalam waktu O(1)
-        dan mencatat entri tersebut ke file data/log_selesai.csv.
-        """
+        # Menambahkan node riwayat ke Linked List dalam waktu O(1)
+        # dan mencatat entri tersebut ke file data/log_selesai.csv.
         waktu_catat = time.strftime("%Y-%m-%d %H:%M:%S")
         ket_bersih = str(keterangan).strip() or "-"
         node_baru = LogNode(waktu_catat, paket, ket_bersih)
@@ -84,7 +80,7 @@ class DeliveryLog:
             )
 
     def tampilkan_log(self):
-        """Mencetak seluruh daftar riwayat pengiriman dari Linked List mandiri."""
+        # Mencetak seluruh daftar riwayat pengiriman dari Linked List mandiri.
         garis = "=" * 96
         pemisah = "-" * 96
 
