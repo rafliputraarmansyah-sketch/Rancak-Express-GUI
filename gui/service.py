@@ -12,7 +12,7 @@ from algoritma.bfs import BFSTraversal
 from algoritma.dfs import DFSTraversal
 from core.campus_graph import CampusGraph
 from core.hash_table import HashTable, Paket
-from core.log_history import DeliveryLog
+from core.log_history import DeliveryLog, LogNode
 from utils.generate_csv import DatasetGenerator
 
 
@@ -43,7 +43,9 @@ class RancakExpressService:
             generated_new = True
 
         t0 = time.perf_counter()
-        jumlah = self.hash_table.muat_dari_csv(self.csv_paket_path)
+        self.hash_table.muat_dari_csv(self.csv_paket_path)
+        self._muat_log_dari_csv()
+        jumlah = self.hash_table.size
         durasi_ms = (time.perf_counter() - t0) * 1000.0
         self.is_initialized = True
 
@@ -55,6 +57,42 @@ class RancakExpressService:
             "resize_history": list(self.hash_table.resize_history),
             "load_factor": self.hash_table.get_load_factor(),
         }
+
+    def _muat_log_dari_csv(self):
+        # Muat riwayat dari data/log_selesai.csv ke Linked List DeliveryLog tanpa menulis ulang CSV.
+        if not os.path.exists(self.csv_log_path) or os.path.getsize(self.csv_log_path) == 0:
+            return
+
+        with open(self.csv_log_path, mode="r", newline="", encoding="utf-8") as csv_file:
+            reader = csv.DictReader(csv_file)
+            for row in reader:
+                resi = (row.get("resi") or "").strip()
+                if not resi:
+                    continue
+                status_akhir = (row.get("status_akhir") or "").strip()
+                paket = Paket(
+                    resi=resi,
+                    pengirim=row.get("pengirim") or "",
+                    penerima=row.get("penerima") or "",
+                    gedung_tujuan=row.get("gedung_tujuan") or "",
+                    berat=float(row.get("berat") or 0.0),
+                    status=status_akhir,
+                )
+                node_baru = LogNode(
+                    waktu=(row.get("waktu") or "").strip(),
+                    paket=paket,
+                    keterangan=(row.get("keterangan") or "-").strip(),
+                )
+                if self.delivery_log.tail is None:
+                    self.delivery_log.head = node_baru
+                    self.delivery_log.tail = node_baru
+                else:
+                    self.delivery_log.tail.next = node_baru
+                    self.delivery_log.tail = node_baru
+                self.delivery_log.size += 1
+
+                if status_akhir in ("Selesai", "Dibatalkan"):
+                    self.hash_table.delete(resi)
 
     def get_inventory_stats(self) -> dict:
         return {
@@ -287,6 +325,29 @@ class RancakExpressService:
             )
             curr = curr.next
             nomor += 1
+        return daftar
+
+    # --- Menu 9: Daftar Paket Aktif (Hash Table) ---
+    def ambil_semua_paket_aktif(self) -> list[dict]:
+        # Telusuri seluruh bucket HashTable beserta rantai Linked List dan urutkan berdasarkan resi.
+        daftar: list[dict] = []
+        for bucket_idx, head in enumerate(self.hash_table.buckets):
+            curr = head
+            while curr is not None:
+                pkt = curr.paket
+                daftar.append(
+                    {
+                        "bucket_idx": bucket_idx,
+                        "resi": pkt.resi,
+                        "pengirim": pkt.pengirim,
+                        "penerima": pkt.penerima,
+                        "gedung_tujuan": pkt.gedung_tujuan,
+                        "berat": pkt.berat,
+                        "status": pkt.status,
+                    }
+                )
+                curr = curr.next
+        daftar.sort(key=lambda item: item["resi"])
         return daftar
 
     # --- Menu 7: Simulasi Graf ---

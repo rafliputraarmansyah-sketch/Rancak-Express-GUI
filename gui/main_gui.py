@@ -15,6 +15,7 @@ from gui.components.sidebar import Sidebar
 from gui.service import RancakExpressService
 from gui.views.benchmark_view import BenchmarkView
 from gui.views.crud_view import CrudView
+from gui.views.inventory_view import InventoryView
 from gui.views.log_view import LogView
 from gui.views.multidrop_view import MultiDropView
 from gui.views.sim_graph_view import SimGraphView
@@ -33,6 +34,7 @@ class RancakExpressGUI(ctk.CTk):
         "log": "Menu 6 — Riwayat Log Pengiriman (Linked List DeliveryLog)",
         "sim_graph": "Menu 7 — Simulasi Graf Wilayah Kampus (DFS & BFS vs DFS)",
         "benchmark": "Menu 8 — Benchmark Hash Table (5.000 Data)",
+        "inventory": "Menu 9 — Daftar Inventaris Paket Aktif (Hash Table)",
     }
 
     def __init__(self, skip_splash: bool = False):
@@ -198,6 +200,11 @@ class RancakExpressGUI(ctk.CTk):
         self.log_view = LogView(self.content_container, self.service)
         self.sim_graph_view = SimGraphView(self.content_container, self.service)
         self.benchmark_view = BenchmarkView(self.content_container, self.service)
+        self.inventory_view = InventoryView(
+            self.content_container,
+            self.service,
+            on_track_resi=self._lacak_dari_inventaris,
+        )
 
         self._views = {
             "tracking": self.tracking_view,
@@ -208,10 +215,18 @@ class RancakExpressGUI(ctk.CTk):
             "log": self.log_view,
             "sim_graph": self.sim_graph_view,
             "benchmark": self.benchmark_view,
+            "inventory": self.inventory_view,
         }
 
         self.refresh_sidebar_stats()
         self.show_menu("tracking")
+
+    def _lacak_dari_inventaris(self, resi: str):
+        # Pindah ke Menu 1 lalu langsung melacak nomor resi yang dipilih dari Menu 9.
+        self.show_menu("tracking")
+        self.tracking_view.entry_resi.delete(0, "end")
+        self.tracking_view.entry_resi.insert(0, resi)
+        self.tracking_view._aksi_lacak()
 
     def _sync_crud_sidebar(self, mode_key: str):
         self.sidebar.set_active(mode_key)

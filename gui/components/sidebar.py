@@ -17,6 +17,7 @@ class Sidebar(ctk.CTkFrame):
         ("log", "6.  Riwayat Log"),
         ("sim_graph", "7.  Simulasi Graf"),
         ("benchmark", "8.  Benchmark 5.000 Data"),
+        ("inventory", "9.  Daftar Paket Aktif"),
     )
 
     def __init__(self, master, on_select, on_exit):
@@ -127,7 +128,7 @@ class Sidebar(ctk.CTkFrame):
     def _build_navigation(self):
         lbl_nav = ctk.CTkLabel(
             self,
-            text="MENU OPERASIONAL (1–8)",
+            text="MENU OPERASIONAL (1–9)",
             font=theme.ui_font(10, "bold"),
             text_color=theme.TEXT_DIM,
             anchor="w",
@@ -142,7 +143,7 @@ class Sidebar(ctk.CTkFrame):
                 nav_container,
                 text=label,
                 anchor="w",
-                height=36,
+                height=32,
                 corner_radius=8,
                 font=theme.ui_font(12, "normal"),
                 fg_color="transparent",
@@ -150,7 +151,7 @@ class Sidebar(ctk.CTkFrame):
                 text_color=theme.TEXT_SECONDARY,
                 command=lambda k=key: self.on_select(k),
             )
-            btn.pack(fill="x", pady=2)
+            btn.pack(fill="x", pady=1)
             self.buttons[key] = btn
 
     def _build_footer(self):
